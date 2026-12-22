@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { CurveReport } from "./CurveReport";
 import type { Dose, FitError, FitResult, PDParams, TapTest } from "@/lib/types";
 import { fmtMin } from "@/lib/time";
+import { useDiary } from "@/lib/store";
+import Link from "next/link";
 
 interface Demo {
   persona: { key: string; name: string; blurb: string; params: PDParams; noiseSD: number };
@@ -21,6 +23,8 @@ export function DemoView({ initial = "fluctuating" }: { initial?: string }) {
   const [demo, setDemo] = useState<Demo | null>(null);
   const [fit, setFit] = useState<FitResult | FitError | null>(null);
   const [loading, setLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const { diary, replace } = useDiary();
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -54,6 +58,19 @@ export function DemoView({ initial = "fluctuating" }: { initial?: string }) {
           </button>
         ))}
         <button className="btn btn-ghost" onClick={() => setSeed((s) => s + 1)}>New random week</button>
+        <button
+          className="btn btn-ghost"
+          disabled={!demo}
+          onClick={() => {
+            if (!demo) return;
+            if ((diary.doses.length || diary.tests.length) && !window.confirm("Replace the diary in this browser with this simulated week?")) return;
+            replace({ doses: demo.doses, tests: demo.tests.map((t) => ({ ...t, simulated: true })) });
+            setCopied(true);
+          }}
+        >
+          Copy into my diary
+        </button>
+        {copied && <Link href="/diary" className="text-sm font-semibold text-brand underline">Open the diary to edit it →</Link>}
         <span className="text-sm text-muted" aria-live="polite">{loading ? "Simulating and fitting…" : ""}</span>
       </div>
       {demo && (
