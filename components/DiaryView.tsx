@@ -182,7 +182,7 @@ export function DiaryView() {
                   {items.map((it) => (
                     <li key={`${it.kind}${it.t}`} className="flex items-center justify-between gap-3 text-sm">
                       <span className="flex items-center gap-3">
-                        <span className="w-16 text-muted tabular">{fmtTime(it.t)}</span>
+                        <span className="w-20 shrink-0 text-muted tabular">{fmtTime(it.t)}</span>
                         {it.kind === "dose" ? (
                           <span><span className="mr-2 inline-block rounded bg-coral-soft px-1.5 py-0.5 text-xs font-semibold text-coral">Dose</span>{it.d.amount === 1 ? "usual dose" : `${it.d.amount}× usual`}{it.d.note ? ` · ${it.d.note}` : ""}</span>
                         ) : (
