@@ -19,7 +19,9 @@
 
 html { background: var(--color-paper); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 6px; }
+@layer base {
+  :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 6px; }
+}
 .tabular { font-variant-numeric: tabular-nums; }
 .card { background: #fff; border: 1px solid var(--color-line); border-radius: 14px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .55rem 1rem; font-weight: 600; font-size: .92rem; transition: background .15s; }

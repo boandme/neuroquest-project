@@ -20,7 +20,9 @@ const range = (i: Interval | null) => (i ? `80% range ${fmtMin(i.lo)} – ${fmtM
 export function CurveReport({ result, doses, tz, simulated }: { result: FitResult; doses: Dose[]; tz?: string; simulated?: boolean }) {
   const lastT = result.curve[result.curve.length - 1].t;
   const [view, setView] = useState<"day" | "all">("day");
-  const dayFrom = lastT - 26 * 3600e3;
+  const recent = doses.filter((d) => d.t > lastT - 26 * 3600e3 && d.t <= lastT);
+  const dayFrom = recent.length ? Math.min(...recent.map((d) => d.t)) - 1.5 * 3600e3 : lastT - 26 * 3600e3;
+  const dayTo = recent.length ? Math.min(lastT, Math.max(...recent.map((d) => d.t)) + 4.5 * 3600e3) : undefined;
   const gap = result.typical.gapMin;
   const wearing = gap && gap.est >= 20;
   return (
@@ -49,7 +51,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
             <button className={`btn text-xs !py-1.5 ${view === "all" ? "btn-primary" : "btn-ghost"}`} aria-pressed={view === "all"} onClick={() => setView("all")}>Last 3 days</button>
           </div>
         </div>
-        <ResponseChart result={result} doses={doses} tz={tz} from={view === "day" ? dayFrom : undefined} />
+        <ResponseChart result={result} doses={doses} tz={tz} from={view === "day" ? dayFrom : undefined} to={view === "day" ? dayTo : undefined} />
       </section>
 
       <div className="grid gap-5 lg:grid-cols-5">
@@ -71,9 +73,11 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
                 {result.doses.slice(-8).map((d) => (
                   <tr key={d.doseT} className="border-t border-line">
                     <th scope="row" className="px-5 py-2 text-left font-medium">{fmtDay(d.doseT, tz)}, {fmtTime(d.doseT, tz)}</th>
-                    <td className="px-3 py-2">{fmtMin(d.onsetMin)}</td>
+                    <td className="px-3 py-2">{d.durationMin !== null && d.durationMin < 20 ? "–" : fmtMin(d.onsetMin)}</td>
                     <td className="px-3 py-2">{fmtMin(d.peakMin)}</td>
-                    <td className="px-3 py-2">{fmtMin(d.durationMin)}</td>
+                    <td className="px-3 py-2">
+                      {d.durationMin === null || d.durationMin < 20 ? <span className="text-warn">weak or no ON</span> : fmtMin(d.durationMin)}
+                    </td>
                     <td className={`px-3 py-2 ${d.gapBeforeNextMin && d.gapBeforeNextMin >= 20 ? "font-semibold text-coral" : ""}`}>
                       {d.nextDoseT === null ? "last dose of the day" : fmtMin(d.gapBeforeNextMin)}
                     </td>
@@ -95,6 +99,9 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
             <h2 id="q-h" className="text-lg font-semibold">Questions to take to your neurologist</h2>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">
               {wearing && <li>My tapping drops below half of its benefit about {fmtMin(gap!.est)} before my next dose. Is this wearing-off?</li>}
+              {result.doses.some((d) => d.durationMin === null || d.durationMin < 20) && (
+                <li>Some doses (often the first of the day) barely reach the ON threshold in my curve. Is that worth looking into?</li>
+              )}
               <li>Does the time it takes each dose to work ({fmtMin(result.typical.onsetMin?.est)}) match how I feel?</li>
               <li>Are there times of day I should test more often so the picture is clearer?</li>
               <li>Could meals or other medicines be affecting how my doses work?</li>

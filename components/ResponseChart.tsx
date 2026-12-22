@@ -2,8 +2,6 @@
 import { fmtDay, fmtTime } from "@/lib/time";
 import type { Dose, FitResult } from "@/lib/types";
 
-const W = 1000;
-const H = 340;
 const M = { l: 52, r: 16, t: 18, b: 52 };
 
 function hourIn(t: number, tz?: string): number {
@@ -17,7 +15,9 @@ export function ResponseChart({
   from,
   to,
   title = "Tapping score over time",
+  compact = false,
 }: {
+  compact?: boolean;
   result: FitResult;
   doses: Dose[];
   tz?: string;
@@ -25,6 +25,8 @@ export function ResponseChart({
   to?: number;
   title?: string;
 }) {
+  const W = compact ? 620 : 1000;
+  const H = compact ? 300 : 340;
   const x0 = from ?? result.curve[0].t;
   const x1 = to ?? result.curve[result.curve.length - 1].t;
   const curve = result.curve.filter((c) => c.t >= x0 && c.t <= x1);

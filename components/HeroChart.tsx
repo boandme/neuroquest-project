@@ -18,7 +18,7 @@ export function HeroChart() {
   return (
     <div className="card p-4 shadow-sm">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Simulated person · one day</p>
-      <ResponseChart result={data.fit} doses={data.doses} tz="UTC" from={last - 15.5 * 3600e3} to={last - 1.5 * 3600e3} />
+      <ResponseChart result={data.fit} doses={data.doses} tz="UTC" from={last - 15.5 * 3600e3} to={last - 1.5 * 3600e3} compact />
       <p className="mt-2 text-sm">
         Each dose switches on after about <strong>{fmtMin(data.fit.typical.onsetMin?.est)}</strong>, lasts{" "}
         <strong>{fmtMin(data.fit.typical.durationMin?.est)}</strong>, and leaves{" "}

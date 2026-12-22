@@ -10,7 +10,7 @@ export const MIN_TESTS = 8;
 /** Weakly informative priors (log scale), centred inside ranges reported by Holford & Nutt 2008, Table 1. */
 export const PRIORS = {
   logTeq: { mu: Math.log(0.8), sd: 1.2 },
-  logHill: { mu: Math.log(3), sd: 0.6 },
+  logHill: { mu: Math.log(3), sd: 0.45 },
   logEc50Rel: { mu: Math.log(0.5), sd: 0.9 },
   logEmaxRel: { mu: Math.log(0.4), sd: 1.0 },
 };
@@ -31,7 +31,7 @@ function unpack(theta: number[], prep: Prepared): PDParams {
     e0: theta[0],
     emax: Math.exp(clamp(theta[1], -10, 8)),
     ec50: Math.exp(clamp(theta[2], -6, 4)) * unitPeak(prep.pk, teqH),
-    hill: clamp(Math.exp(theta[3]), 0.5, 12),
+    hill: clamp(Math.exp(theta[3]), 0.5, 10),
     teqH,
     trendPerDay: theta[5],
   };
