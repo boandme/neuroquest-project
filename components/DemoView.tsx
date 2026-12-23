@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useEffect, useState } from "react";
 import { CurveReport } from "./CurveReport";
 import type { Dose, FitError, FitResult, PDParams, TapTest } from "@/lib/types";
@@ -31,9 +32,9 @@ export function DemoView({ initial = "fluctuating" }: { initial?: string }) {
     setLoading(true);
     (async () => {
       try {
-        const d: Demo = await fetch(`/api/demo?persona=${key}&seed=${seed}`, { signal: ctrl.signal }).then((r) => r.json());
+        const d: Demo = await apiFetch(`/api/demo?persona=${key}&seed=${seed}`, { signal: ctrl.signal }).then((r) => r.json());
         setDemo(d);
-        const f = await fetch("/api/fit", {
+        const f = await apiFetch("/api/fit", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ tests: d.tests, doses: d.doses }),

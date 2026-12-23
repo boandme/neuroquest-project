@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CurveReport } from "./CurveReport";
@@ -20,7 +21,7 @@ export function MyCurve() {
     }
     const ctrl = new AbortController();
     setLoading(true);
-    fetch("/api/fit", {
+    apiFetch("/api/fit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tests: diary.tests, doses: diary.doses, hand }),

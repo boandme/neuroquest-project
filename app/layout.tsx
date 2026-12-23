@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               TapCurve is an educational prototype, not a medical device, and it does not give medical advice. Never change your
               medication or its timing without talking to your neurologist.
             </p>
-            <p>Your diary is stored only in this browser. It is sent to the server only to fit the curve, and nothing is kept.</p>
+            <p>Your diary is stored only in this browser. Nothing is kept anywhere else.</p>
           </div>
         </footer>
       </body>

@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useEffect, useState } from "react";
 import { ResponseChart } from "./ResponseChart";
 import type { Dose, FitResult } from "@/lib/types";
@@ -8,8 +9,8 @@ export function HeroChart() {
   const [data, setData] = useState<{ fit: FitResult; doses: Dose[] } | null>(null);
   useEffect(() => {
     (async () => {
-      const d = await fetch("/api/demo?persona=fluctuating&seed=42").then((r) => r.json());
-      const fit = await fetch("/api/fit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }).then((r) => r.json());
+      const d = await apiFetch("/api/demo?persona=fluctuating&seed=42").then((r) => r.json());
+      const fit = await apiFetch("/api/fit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }).then((r) => r.json());
       if (fit.ok) setData({ fit, doses: d.doses });
     })().catch(() => {});
   }, []);

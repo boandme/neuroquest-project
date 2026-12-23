@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { DemoView } from "@/components/DemoView";
+import { DemoViewFromUrl } from "@/components/DemoViewFromUrl";
 
 export const metadata: Metadata = { title: "Demo · TapCurve" };
 
-export default async function DemoPage({ searchParams }: { searchParams: Promise<{ persona?: string }> }) {
-  const { persona } = await searchParams;
+export default function DemoPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-3xl font-semibold tracking-tight">See it with a simulated week</h1>
@@ -13,7 +12,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
         own diary would be. They are not real patients.
       </p>
       <div className="mt-6">
-        <DemoView initial={persona === "stable" ? "stable" : "fluctuating"} />
+        <DemoViewFromUrl />
       </div>
     </div>
   );
