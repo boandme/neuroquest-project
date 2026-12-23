@@ -1,6 +1,6 @@
 # Gallery captions
 
-1. **01-landing.png**: The landing page, with a live fitted curve for a simulated person: each dose switches on after about 40 minutes and fades well before the next one.
+1. **01-landing.png**: The landing page, with a fitted curve for a simulated person: each dose switches on after about 40 minutes, then fades before the next.
 2. **02-tap-test-running.png**: The 30-second BRAIN-style tap test in progress: alternate the S and ; targets with one finger.
 3. **03-tap-test-result.png**: Test results: kinesia score, dwell time, rhythm and accuracy, ready to save to the diary.
 4. **04-curve-wearing-off.png**: The response curve for simulated person A. The summary cards show onset, duration and time below threshold before the next dose, with 80% bootstrap ranges.
