@@ -89,5 +89,5 @@ No patient data is used. The demo diaries are simulated.
 Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Vitest, Playwright, GitHub Pages
 
 # Links
-- GitHub: https://github.com/boandme/neuroquest-project
-- Website: https://boandme.github.io/neuroquest-project/
+- GitHub: https://github.com/boandme/tapcurve
+- Website: https://boandme.github.io/tapcurve/

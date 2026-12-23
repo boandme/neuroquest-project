@@ -1,6 +1,6 @@
 # TapCurve
 
-**Live site: https://boandme.github.io/neuroquest-project/**
+**Live site: https://boandme.github.io/tapcurve/**
 
 A 30-second tapping test plus a dose log, fitted to a levodopa pharmacokinetic-pharmacodynamic model, to show when each
 Parkinson's medication dose switches on, how long it lasts and how long is spent below threshold before the next dose.
