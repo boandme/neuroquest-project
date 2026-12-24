@@ -65,6 +65,11 @@ export default function Method() {
         <li>
           <strong>Most useful next test</strong>: the time of day, near a dose, where the bootstrap band is widest.
         </li>
+        <li>
+          <strong>What the curve says about the brain</strong>: the fitted effect-site half-time placed next to the two groups in Holford
+          &amp; Nutt&apos;s Table 1 (row [24]): patients with motor fluctuations 0.48 ± 0.35 h, stable responders 2.72 ± 1.17 h. The label
+          says which group mean it is closer to on a log scale, or &ldquo;between&rdquo; near the midpoint.
+        </li>
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold">5. Validation</h2>
