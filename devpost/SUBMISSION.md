@@ -22,6 +22,7 @@ TapCurve is a website with four parts.
   - how long you spend below threshold before the next dose,
   - each with an 80% bootstrap range, plus a dose-by-dose table and a chart of the fitted curve over your tests.
   It also checks whether there is any real dose effect in your data and says "no clear dose effect yet" when there isn't. It suggests the time of day when your next test would be most informative. It produces a printable report with questions to take to your neurologist. It never suggests a dose or timing change.
+- **What the curve says about the brain.** The fitted effect-site half-time is placed on a scale next to the two groups in one study Holford & Nutt summarise (patients with motor fluctuations 0.48 ± 0.35 h, stable responders 2.72 ± 1.17 h). Holford & Nutt link a shorter half-time to the loss of dopamine neurons that buffer each dose. Simulated person A fits at 35 minutes, beside the fluctuating group; person B at 2 h 25 min, beside the stable group. It is shown as a comparison, not a diagnosis.
 - **Demo.** Two simulated people, one whose doses wear off and one with a smooth response. Each gets a week of noisy tap tests generated from parameters inside published ranges, and the same fitting pipeline fits them from scratch, so the whole flow can be seen without a week of data. A simulated week can be copied into your own diary to edit doses and tests and watch the curve change.
 
 ## Scientific background
@@ -43,7 +44,7 @@ The model, written from scratch in TypeScript:
 
 The tap test uses keyboard and pointer events with `performance.now()` timing, ignores key auto-repeat, and scores misses and repeated targets with the BRAIN dysmetria weights.
 
-There are 15 automated tests (Vitest). They check the closed-form PK/PD solution, the optimizer, tap scoring and input validation. Most importantly, they check that the fitter recovers known truth from simulated noisy diaries: it detects the dose effect, tells the wearing-off person from the smooth one, and estimates duration and pre-dose gap within 25 minutes of the true curve. They also check that tapping unrelated to doses is not reported as a dose effect.
+There are 17 automated tests (Vitest). They check the closed-form PK/PD solution, the optimizer, tap scoring and input validation. Most importantly, they check that the fitter recovers known truth from simulated noisy diaries: it detects the dose effect, tells the wearing-off person from the smooth one, and estimates duration and pre-dose gap within 25 minutes of the true curve. They also check that tapping unrelated to doses is not reported as a dose effect.
 
 ## Challenges we ran into
 - **Too many parameters, too little data.** With 20–30 tests, the Hill coefficient ran off to extreme values and made every dose look like a switch. Tightening its prior and capping it fixed the shape without hiding the difference between fast and slow responders.

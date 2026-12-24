@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ResponseChart } from "./ResponseChart";
 import { fmtDay, fmtMin, fmtTime } from "@/lib/time";
 import type { Dose, FitResult, Interval } from "@/lib/types";
+import { AXIS, axisPos, bufferBand, TEQ_REF } from "@/lib/buffer";
 
 function Stat({ label, value, sub, tone = "brand" }: { label: string; value: string; sub?: string; tone?: "brand" | "coral" | "sage" }) {
   const color = tone === "coral" ? "text-coral" : tone === "sage" ? "text-sage" : "text-brand";
@@ -53,6 +54,8 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
         </div>
         <ResponseChart result={result} doses={doses} tz={tz} from={view === "day" ? dayFrom : undefined} to={view === "day" ? dayTo : undefined} />
       </section>
+
+      {result.effectDetected && <BrainCard teqH={result.params.teqH} />}
 
       <div className="grid gap-5 lg:grid-cols-5">
         <section className="card overflow-hidden lg:col-span-3" aria-labelledby="dose-h">
@@ -135,5 +138,46 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
         <button className="btn btn-ghost no-print mt-4" onClick={() => window.print()}>Print this report</button>
       </section>
     </div>
+  );
+}
+
+function BrainCard({ teqH }: { teqH: number }) {
+  const band = bufferBand(teqH);
+  const ticks = [10 / 60, 0.5, 1, 2, 4];
+  const tl = (h: number) => (h < 1 ? `${Math.round(h * 60)} min` : `${h} h`);
+  return (
+    <section className="card p-5" aria-labelledby="brain-h">
+      <h2 id="brain-h" className="text-lg font-semibold">What the curve says about the brain</h2>
+      <p className="mt-1 max-w-3xl text-sm text-muted">
+        The fitted effect-site half-time is how long the tapping response takes to catch up with levodopa in the blood. Surviving dopamine
+        neurons buffer that response; Holford &amp; Nutt (2008) link the loss of those neurons to a shorter half-time, so each dose&apos;s
+        effect follows the blood level more closely and fades with it.
+      </p>
+      <div className="relative mx-2 mb-8 mt-6" role="img" aria-label={`Fitted half-time ${tl(+teqH.toFixed(2))}, on a scale from 5 minutes to 8 hours, with published group averages: fluctuating patients 29 minutes, stable responders 2.7 hours.`}>
+        <div className="h-3 rounded-full bg-paper ring-1 ring-line" />
+        {[
+          { g: TEQ_REF.fluctuating, cls: "bg-coral/50" },
+          { g: TEQ_REF.stable, cls: "bg-sage/50" },
+        ].map(({ g, cls }) => (
+          <div key={g.meanH} className={`absolute top-0 h-3 rounded-full ${cls}`} style={{ left: `${axisPos(Math.max(AXIS.minH, g.meanH - g.sdH)) * 100}%`, width: `${(axisPos(g.meanH + g.sdH) - axisPos(Math.max(AXIS.minH, g.meanH - g.sdH))) * 100}%` }} />
+        ))}
+        <div className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-brand shadow" style={{ left: `${axisPos(teqH) * 100}%` }} />
+        {ticks.map((h) => (
+          <div key={h} className="absolute top-5 -translate-x-1/2 whitespace-nowrap text-[11px] text-muted tabular" style={{ left: `${axisPos(h) * 100}%` }}>{tl(h)}</div>
+        ))}
+      </div>
+      <p className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-full bg-coral/50" aria-hidden="true" />patients with motor fluctuations: 29 ± 21 min</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-full bg-sage/50" aria-hidden="true" />stable responders: 2.7 ± 1.2 h</span>
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-brand" aria-hidden="true" />this curve</span>
+      </p>
+      <p className="text-sm">
+        <strong>This curve: {fmtMin(teqH * 60)}</strong>
+        {band === "fluctuating" && ", closer to the people with motor fluctuations in that study than to stable responders."}
+        {band === "stable" && ", closer to the stable responders in that study: the response is well buffered."}
+        {band === "between" && ", between the two published groups."}{" "}
+        <span className="text-muted">Group averages ± SD from one small study; a comparison, not a diagnosis.</span>
+      </p>
+    </section>
   );
 }
