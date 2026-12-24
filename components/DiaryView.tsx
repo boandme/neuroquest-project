@@ -36,7 +36,7 @@ export function DiaryView() {
   }, [diary]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div className="space-y-5">
         <form
           className="card p-5 space-y-3"

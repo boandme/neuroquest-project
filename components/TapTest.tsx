@@ -114,7 +114,7 @@ export function TapTest() {
   const todays = diary.tests.filter((t) => Date.now() - t.t < 86400e3).length;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <section className="card p-5 lg:col-span-2" aria-labelledby="tt-h">
         <h2 id="tt-h" className="sr-only">Tapping area</h2>
         <div

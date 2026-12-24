@@ -57,7 +57,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
 
       {result.effectDetected && <BrainCard teqH={result.params.teqH} />}
 
-      <div className="grid gap-5 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
         <section className="card overflow-hidden lg:col-span-3" aria-labelledby="dose-h">
           <h2 id="dose-h" className="border-b border-line px-5 py-3 text-lg font-semibold">Dose by dose</h2>
           <div className="overflow-x-auto">
