@@ -65,6 +65,12 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
       </section>
 
       <DiaryStrip result={result} doses={doses} tz={tz} />
+      {recent.length > 0 && (
+        <p className="print-only">
+          <strong>Doses logged on {fmtDay(recent[recent.length - 1].t, tz)}:</strong>{" "}
+          {recent.filter((d) => fmtDay(d.t, tz) === fmtDay(recent[recent.length - 1].t, tz)).map((d) => `${fmtTime(d.t, tz)}${d.amount !== 1 ? ` (${d.amount}× usual)` : ""}`).join(", ")}
+        </p>
+      )}
 
       <section className="card p-4 sm:p-6 print:hidden" aria-labelledby="chart-h">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
