@@ -205,7 +205,7 @@ export function TapTest() {
           <p className="label">Hand</p>
           <div className="flex gap-2">
             {(["right", "left"] as const).map((h) => (
-              <label key={h} className={`btn flex-1 cursor-pointer ${hand === h ? "btn-primary" : "btn-ghost"}`}>
+              <label key={h} className={`btn flex-1 cursor-pointer focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[#c77700] ${hand === h ? "btn-primary" : "btn-ghost"}`}>
                 <input type="radio" name="hand" className="sr-only" checked={hand === h} onChange={() => setHand(h)} disabled={phase === "running"} />
                 {h === "right" ? "Right" : "Left"}
               </label>
