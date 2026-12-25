@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reminders } from "@/components/Reminders";
 import { TapTest } from "@/components/TapTest";
 
 export const metadata: Metadata = { title: "Tap test · TapCurve" };
@@ -14,6 +15,7 @@ export default function TestPage() {
       <div className="mt-6">
         <TapTest />
       </div>
+      <Reminders />
     </div>
   );
 }
