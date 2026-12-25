@@ -61,7 +61,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
           <Stat label="Each dose lasts" value={fmtMin(result.typical.durationMin?.est)} sub={range(result.typical.durationMin)} />
           <Stat label="OFF before the next dose" value={fmtMin(gap?.est)} sub={range(gap)} tone={wearing ? "coral" : "brand"} />
         </dl>
-        <button className="btn btn-primary no-print mt-4" onClick={() => window.print()}>Print a summary for your visit</button>
+        <button className="btn btn-primary no-print mt-4" onClick={() => window.print()}>Print a one-page summary for your visit</button>
       </section>
 
       <DiaryStrip result={result} doses={doses} tz={tz} />
@@ -79,8 +79,8 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
 
       {result.effectDetected && <BrainCard teqH={result.params.teqH} />}
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 print:grid-cols-5">
-        <section className="card overflow-hidden lg:col-span-3 print:col-span-3" aria-labelledby="dose-h">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 print:grid-cols-1">
+        <section className="card overflow-hidden lg:col-span-3 print:hidden" aria-labelledby="dose-h">
           <h2 id="dose-h" className="px-5 py-3 text-xl font-semibold">Dose by dose</h2>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Dose by dose table">
             <table className="tabular w-full">
@@ -112,7 +112,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
             </table>
           </div>
         </section>
-        <aside className="space-y-5 lg:col-span-2 print:col-span-2">
+        <aside className="space-y-5 lg:col-span-2 print:col-span-1">
           {result.nextTest && (
             <section className="card p-5 print:hidden" aria-labelledby="next-h">
               <h2 id="next-h" className="text-lg font-semibold">Most useful next test</h2>

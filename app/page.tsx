@@ -60,7 +60,7 @@ export default function Home() {
               ["Tap", "Alternate two big targets with one finger for 30 seconds, on a keyboard or touchscreen. You get BRAIN-style speed, dwell, rhythm and accuracy scores."],
               ["Log", "Record the time of each levodopa dose. Test before your first dose and at different times between doses for a few days."],
               ["Read", "A pharmacokinetic-pharmacodynamic model is fitted to your tests, with an 80% range on every number and a check that the dose effect is real."],
-              ["Take it in", "Print a short summary: your timings, an ON/OFF diary of your days, and questions for your neurologist."],
+              ["Take it in", "Print a one-page summary: your timings, an ON/OFF diary of your days, and questions for your neurologist."],
             ].map(([t, d]) => (
               <div key={t} className="grid gap-1 py-4 sm:grid-cols-4 sm:gap-6">
                 <dt className="text-lg font-bold">{t}</dt>
