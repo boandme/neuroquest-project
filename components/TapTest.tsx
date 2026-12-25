@@ -125,7 +125,7 @@ export function TapTest() {
             if (phase === "running") down(`p${e.pointerId}`, null);
           }}
           onPointerUp={(e) => up(`p${e.pointerId}`)}
-          className="relative flex min-h-[340px] touch-none flex-col items-center justify-center gap-6 rounded-xl bg-paper p-6 outline-none"
+          className="relative flex min-h-[340px] touch-none flex-col items-center justify-center gap-6 border-2 border-line bg-paper p-6 outline-none"
         >
           {phase === "idle" && (
             <div className="text-center">
@@ -145,21 +145,21 @@ export function TapTest() {
           )}
           {phase === "running" && (
             <div className="w-full max-w-md">
-              <div className="h-2 rounded-full bg-white" aria-hidden="true">
-                <div className="h-2 rounded-full bg-brand transition-[width]" style={{ width: `${(left / DURATION) * 100}%` }} />
+              <div className="h-3 border border-line bg-white" aria-hidden="true">
+                <div className="h-full bg-brand transition-[width]" style={{ width: `${(left / DURATION) * 100}%` }} />
               </div>
               <p className="mt-2 text-center text-sm text-muted tabular">{Math.ceil(left / 1000)} s left · {taps} taps</p>
             </div>
           )}
           {phase === "done" && scores && (
             <div className="w-full max-w-lg text-center" aria-live="polite">
-              <p className="text-sm font-semibold uppercase tracking-wide text-muted">Kinesia score</p>
+              <p className="font-semibold text-muted">Kinesia score</p>
               <p className="text-6xl font-semibold tabular text-brand">{scores.ks}</p>
               <p className="text-sm text-muted">correct alternating taps in 30 seconds</p>
               <dl className="mt-5 grid grid-cols-3 gap-3 text-sm tabular">
-                <div className="rounded-lg bg-white p-3"><dt className="text-muted">Dwell (akinesia)</dt><dd className="text-lg font-semibold">{scores.at ?? "–"} ms</dd></div>
-                <div className="rounded-lg bg-white p-3"><dt className="text-muted">Rhythm SD</dt><dd className="text-lg font-semibold">{scores.is !== null ? Math.round(Math.sqrt(scores.is)) : "–"} ms</dd></div>
-                <div className="rounded-lg bg-white p-3"><dt className="text-muted">Accuracy</dt><dd className="text-lg font-semibold">{scores.ds.toFixed(2)}</dd></div>
+                <div className="border border-line bg-white p-3"><dt className="text-muted">Dwell (akinesia)</dt><dd className="text-lg font-semibold">{scores.at ?? "–"} ms</dd></div>
+                <div className="border border-line bg-white p-3"><dt className="text-muted">Rhythm SD</dt><dd className="text-lg font-semibold">{scores.is !== null ? Math.round(Math.sqrt(scores.is)) : "–"} ms</dd></div>
+                <div className="border border-line bg-white p-3"><dt className="text-muted">Accuracy</dt><dd className="text-lg font-semibold">{scores.ds.toFixed(2)}</dd></div>
               </dl>
             </div>
           )}
@@ -185,7 +185,7 @@ export function TapTest() {
               {saved ? "Saved to diary" : "Save to my diary"}
             </button>
           )}
-          {saved && <Link className="text-sm font-semibold text-brand underline" href="/diary">Log a dose →</Link>}
+          {saved && <Link className="text-sm font-semibold text-brand underline" href="/diary">Log a dose</Link>}
         </div>
       </section>
       <aside className="space-y-5">
@@ -200,7 +200,7 @@ export function TapTest() {
               </label>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Use the same hand every time. Your curve is fitted one hand at a time.</p>
+          <p className="mt-2 text-sm text-muted">Use the same hand every time. Your curve is fitted one hand at a time.</p>
         </fieldset>
         <div className="card p-5 text-sm">
           <h3 className="font-semibold">Getting a useful curve</h3>
@@ -209,7 +209,7 @@ export function TapTest() {
             <li>Log every dose with its time in the diary.</li>
             <li>Sit the same way each time. The first few days usually get faster with practice; the model allows for that.</li>
           </ul>
-          <p className="mt-3 text-xs text-muted tabular">{todays} test{todays === 1 ? "" : "s"} saved in the last 24 hours.</p>
+          <p className="mt-3 text-sm text-muted tabular">{todays} test{todays === 1 ? "" : "s"} saved in the last 24 hours.</p>
         </div>
       </aside>
     </div>

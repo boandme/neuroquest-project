@@ -47,8 +47,8 @@ export function MyCurve() {
       {count < MIN_TESTS || !diary.doses.length ? (
         <div className="card p-6">
           <h2 className="text-lg font-semibold">Not enough data yet</h2>
-          <div className="mt-3 h-2 max-w-md rounded-full bg-paper" aria-hidden="true">
-            <div className="h-2 rounded-full bg-brand" style={{ width: `${Math.min(100, (count / MIN_TESTS) * 100)}%` }} />
+          <div className="mt-3 h-3 max-w-md border border-line bg-paper" aria-hidden="true">
+            <div className="h-full bg-brand" style={{ width: `${Math.min(100, (count / MIN_TESTS) * 100)}%` }} />
           </div>
           <p className="mt-2 text-sm text-muted tabular">
             {count} of {MIN_TESTS} {hand}-hand tests · {diary.doses.length} dose{diary.doses.length === 1 ? "" : "s"} logged

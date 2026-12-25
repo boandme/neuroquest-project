@@ -71,11 +71,11 @@ export function DemoView({ initial = "fluctuating" }: { initial?: string }) {
         >
           Copy into my diary
         </button>
-        {copied && <Link href="/diary" className="text-sm font-semibold text-brand underline">Open the diary to edit it →</Link>}
+        {copied && <Link href="/diary" className="text-sm font-semibold text-brand underline">Open the diary to edit it</Link>}
         <span className="text-sm text-muted" aria-live="polite">{loading ? "Simulating and fitting…" : ""}</span>
       </div>
       {demo && (
-        <div className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+        <div className="border-2 border-brand bg-brand-soft px-4 py-3 text-ink print:hidden">
           <strong>{demo.persona.name}.</strong> {demo.persona.blurb} {demo.tests.length} simulated tap tests over 5 days, with random
           noise (SD {demo.persona.noiseSD} taps) and a small practice effect. The true effect-site half-time is{" "}
           {fmtMin(demo.persona.params.teqH * 60)}; the fit below doesn&apos;t know that.

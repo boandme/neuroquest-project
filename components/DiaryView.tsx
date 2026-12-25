@@ -64,7 +64,7 @@ export function DiaryView() {
               <option value={1.5}>One and a half</option>
               <option value={2}>Double</option>
             </select>
-            <p className="mt-1 text-xs text-muted">Record what you were prescribed and actually took. TapCurve never suggests doses.</p>
+            <p className="mt-1 text-sm text-muted">Record what you were prescribed and actually took. TapCurve never suggests doses.</p>
           </div>
           <div>
             <label className="label" htmlFor="dose-note">Note (optional)</label>
@@ -90,7 +90,7 @@ export function DiaryView() {
           aria-labelledby="man-h"
         >
           <h2 id="man-h" className="text-lg font-semibold">Add a result by hand</h2>
-          <p className="text-xs text-muted">If you did the test on paper or in another tool. Otherwise use the <Link className="underline" href="/test">tap test</Link>.</p>
+          <p className="text-sm text-muted">If you did the test on paper or in another tool. Otherwise use the <Link className="underline" href="/test">tap test</Link>.</p>
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
               <label className="label" htmlFor="test-at">Time</label>
@@ -119,9 +119,9 @@ export function DiaryView() {
             Your diary <span className="text-sm font-normal text-muted tabular">· {diary.doses.length} doses, {diary.tests.length} tests</span>
           </h2>
           <div className="flex flex-wrap gap-2">
-            <Link href="/curve" className="btn btn-primary text-xs">See my curve</Link>
+            <Link href="/curve" className="btn btn-primary text-sm">See my curve</Link>
             <button
-              className="btn btn-ghost text-xs"
+              className="btn btn-ghost text-sm"
               onClick={() => {
                 const a = document.createElement("a");
                 a.href = URL.createObjectURL(new Blob([JSON.stringify(diary, null, 2)], { type: "application/json" }));
@@ -131,7 +131,7 @@ export function DiaryView() {
             >
               Export
             </button>
-            <label className="btn btn-ghost text-xs cursor-pointer focus-within:outline focus-within:outline-[3px] focus-within:outline-[#f2a900]">
+            <label className="btn btn-ghost text-sm cursor-pointer focus-within:outline focus-within:outline-[3px] focus-within:outline-[#c77700]">
               Import
               <input
                 type="file"
@@ -155,7 +155,7 @@ export function DiaryView() {
               />
             </label>
             <button
-              className="btn btn-ghost text-xs !text-coral"
+              className="btn btn-ghost text-sm !text-coral"
               disabled={!diary.doses.length && !diary.tests.length}
               onClick={() => {
                 if (window.confirm("Delete every dose and test in this browser? This can't be undone.")) replace({ doses: [], tests: [] });
@@ -184,13 +184,13 @@ export function DiaryView() {
                       <span className="flex items-center gap-3">
                         <span className="w-20 shrink-0 text-muted tabular">{fmtTime(it.t)}</span>
                         {it.kind === "dose" ? (
-                          <span><span className="mr-2 inline-block rounded bg-coral-soft px-1.5 py-0.5 text-xs font-semibold text-coral">Dose</span>{it.d.amount === 1 ? "usual dose" : `${it.d.amount}× usual`}{it.d.note ? ` · ${it.d.note}` : ""}</span>
+                          <span><span className="mr-2 inline-block bg-coral-soft px-1.5 py-0.5 text-sm font-semibold text-coral">Dose</span>{it.d.amount === 1 ? "usual dose" : `${it.d.amount}× usual`}{it.d.note ? ` · ${it.d.note}` : ""}</span>
                         ) : (
-                          <span className="tabular"><span className="mr-2 inline-block rounded bg-brand-soft px-1.5 py-0.5 text-xs font-semibold text-brand">Test</span>{it.x.ks} taps · {it.x.hand} hand</span>
+                          <span className="tabular"><span className="mr-2 inline-block bg-brand-soft px-1.5 py-0.5 text-sm font-semibold text-brand">Test</span>{it.x.ks} taps · {it.x.hand} hand</span>
                         )}
                       </span>
                       <button
-                        className="rounded px-2 py-1 text-xs text-muted hover:bg-paper"
+                        className="px-2 py-1 text-sm text-muted underline-offset-2 hover:underline"
                         aria-label={`Delete ${it.kind} at ${fmtTime(it.t)}`}
                         onClick={() => (it.kind === "dose" ? removeDose(it.t) : removeTest(it.t))}
                       >

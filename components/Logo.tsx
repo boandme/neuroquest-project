@@ -1,9 +1,11 @@
-export function Logo({ className = "h-7 w-7" }: { className?: string }) {
+/** A strip of half-hour diary boxes: ON, ON, OFF, ON. */
+export function Logo({ className = "h-6 w-10" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" className={className}>
-      <rect width="32" height="32" rx="8" fill="#3a3f9e" />
-      <path d="M4 22c3 0 4-12 8-12s4 10 7 10 3-7 5-7 2 4 4 4" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="12" cy="10" r="2.2" fill="#ffb4a3" />
+    <svg aria-hidden="true" viewBox="0 0 40 24" className={className}>
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={1 + i * 10} y="5" width="8" height="14" fill={i === 2 ? "#a33a1f" : "#1a4f9c"} />
+      ))}
+      <path d="M20 0l-3 4h6z" fill="#121a2b" />
     </svg>
   );
 }
