@@ -89,7 +89,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
         <section className="card overflow-hidden lg:col-span-3 print:hidden" aria-labelledby="dose-h">
           <h2 id="dose-h" className="px-5 py-3 text-xl font-semibold">Dose by dose</h2>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Dose by dose table">
-            <table className="tabular w-full">
+            <table className="tabular w-full sm:[&_td]:whitespace-nowrap">
               <caption className="sr-only">Modelled onset, peak, duration and time below threshold for each dose</caption>
               <thead className="border-b-2 border-ink text-left text-sm">
                 <tr>
@@ -103,7 +103,10 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
               <tbody>
                 {result.doses.slice(-8).map((d, i, all) => (
                   <tr key={d.doseT} className={`border-t border-line ${i < all.length - 4 ? "print:hidden" : ""}`}>
-                    <th scope="row" className="px-5 py-2 text-left font-medium">{fmtDay(d.doseT, tz)}, {fmtTime(d.doseT, tz)}</th>
+                    <th scope="row" className="px-5 py-2 text-left font-medium">
+                      <span className="block text-sm font-normal text-muted">{fmtDay(d.doseT, tz)}</span>
+                      <span className="whitespace-nowrap">{fmtTime(d.doseT, tz)}</span>
+                    </th>
                     <td className="px-3 py-2">{d.durationMin !== null && d.durationMin < 20 ? "n/a" : fmtMin(d.onsetMin)}</td>
                     <td className="px-3 py-2">{fmtMin(d.peakMin)}</td>
                     <td className="px-3 py-2">

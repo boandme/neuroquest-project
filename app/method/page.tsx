@@ -55,7 +55,8 @@ export default function Method() {
         </li>
         <li>
           <strong>Uncertainty</strong>: a residual bootstrap. Residuals are resampled onto the fitted curve, the model is refitted 40
-          times, and the 10th–90th percentiles are shown.
+          times, and the 10th–90th percentiles are shown. When the refits all fall to one side of the main fit, the range is
+          widened to include the main estimate, so a range never leaves out the number printed above it.
         </li>
         <li>
           <strong>Is there a dose effect at all?</strong> The fit is compared with a model with no drug effect (baseline plus trend) by

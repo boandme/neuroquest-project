@@ -82,7 +82,7 @@ export function ResponseChart({
         {Number.isFinite(thr) && thr > yMin && thr < yMax && (
           <g>
             <line x1={M.l} x2={W - M.r} y1={sy(thr)} y2={sy(thr)} stroke="#2a6b47" strokeDasharray="6 5" strokeWidth="1.5" />
-            <text x={W - M.r - 4} y={sy(thr) - 6} textAnchor="end" fontSize="12" fill="#2a6b47" fontWeight="600">ON threshold</text>
+            {W >= 560 && <text x={M.l + 6} y={sy(thr) - 6} textAnchor="start" fontSize="12" fill="#2a6b47" fontWeight="600" stroke="#fff" strokeWidth="4" paintOrder="stroke">ON threshold</text>}
           </g>
         )}
         <path d={band} fill="#1a4f9c" opacity="0.13" />
@@ -106,7 +106,7 @@ export function ResponseChart({
         <span className="flex items-center gap-1.5"><svg width="18" height="10" aria-hidden="true"><path d="M0 5h18" stroke="#1a4f9c" strokeWidth="2.5" /></svg>fitted response</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-4 bg-brand/15" />80% range</span>
         <span className="flex items-center gap-1.5"><svg width="12" height="11" aria-hidden="true"><path d="M6 11 L0 0 H12 Z" fill="#121a2b" /></svg>dose</span>
-        <span className="flex items-center gap-1.5"><svg width="18" height="10" aria-hidden="true"><path d="M0 5h18" stroke="#2a6b47" strokeDasharray="4 3" strokeWidth="1.5" /></svg>half of the full dose benefit</span>
+        <span className="flex items-center gap-1.5"><svg width="18" height="10" aria-hidden="true"><path d="M0 5h18" stroke="#2a6b47" strokeDasharray="4 3" strokeWidth="1.5" /></svg>ON threshold: half of the full dose benefit</span>
       </figcaption>
     </figure>
   );

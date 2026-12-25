@@ -217,7 +217,10 @@ export function fitResponse(
     return { t, y: mainCurve[i], lo: quantile(col, 0.1), hi: quantile(col, 0.9) };
   });
   const interval = (est: number | null, xs: number[]): Interval | null =>
-    est === null || !Number.isFinite(est) ? null : { est, lo: quantile(xs, 0.1), hi: quantile(xs, 0.9) };
+    // the 80% bootstrap range is widened to contain the point estimate, so a skewed bootstrap never shows a range that leaves it out
+    est === null || !Number.isFinite(est)
+      ? null
+      : { est, lo: Math.min(est, xs.length ? quantile(xs, 0.1) : est), hi: Math.max(est, xs.length ? quantile(xs, 0.9) : est) };
   const md = (k: "durationMin" | "onsetMin" | "gapBeforeNextMin") => {
     const xs = main.doses.map((d) => d[k]).filter((x): x is number => x !== null);
     return xs.length ? median(xs) : null;

@@ -66,6 +66,16 @@ describe("fitting simulated people", () => {
     expect(d.hi).toBeGreaterThanOrEqual(d.est - 1);
     expect(fitA.nextTest).not.toBeNull();
   });
+  it("never shows a range that leaves out its own estimate", () => {
+    for (const f of [fitA, fitB]) {
+      if (!f.ok) throw new Error();
+      for (const i of [f.typical.onsetMin, f.typical.durationMin, f.typical.gapMin]) {
+        if (!i) continue;
+        expect(i.lo).toBeLessThanOrEqual(i.est);
+        expect(i.hi).toBeGreaterThanOrEqual(i.est);
+      }
+    }
+  });
 });
 
 describe("honesty checks", () => {
