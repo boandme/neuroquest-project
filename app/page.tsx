@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
       <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-14">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16">
           <div className="lg:col-span-5">
             <h1 className="text-4xl font-bold leading-tight sm:text-5xl">How long does each levodopa dose last for you?</h1>
             <p className="mt-4 text-lg text-muted">

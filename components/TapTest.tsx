@@ -140,7 +140,7 @@ export function TapTest() {
           )}
           {phase === "countdown" && <p className="text-6xl font-semibold tabular text-brand" aria-live="assertive">{count || "Go"}</p>}
           {(phase === "running" || phase === "idle") && (
-            <div className="flex items-center gap-6 sm:gap-24">
+            <div className="flex items-center gap-6 sm:gap-16">
               {targetBtn("L", "S")}
               {targetBtn("R", ";")}
             </div>

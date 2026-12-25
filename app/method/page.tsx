@@ -8,10 +8,10 @@ function Eq({ children }: { children: React.ReactNode }) {
 
 export default function Method() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 leading-relaxed">
+    <article className="mx-auto max-w-3xl px-4 py-12 leading-relaxed">
       <h1 className="text-3xl font-bold sm:text-4xl">From taps and dose times to a response curve</h1>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">1. The measurement</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">1. The measurement</h2>
       <p className="mt-2">
         The tap test follows the BRAIN test: alternate two targets (the S and ; keys, or two on-screen circles) with one index finger
         for 30 seconds. TapCurve reports the kinesia score (correct alternating taps), akinesia time (mean dwell per tap), rhythm
@@ -20,7 +20,7 @@ export default function Method() {
         and varied by 6.0% between repeat tests in controls (Noyce et al. 2014). The curve is fitted to the kinesia score.
       </p>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">2. Pharmacokinetics (fixed)</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">2. Pharmacokinetics (fixed)</h2>
       <p className="mt-2">
         Each dose is absorbed and eliminated from one compartment. In relative units, one usual dose gives:
       </p>
@@ -31,7 +31,7 @@ export default function Method() {
         Table 2). These are held fixed: a few home tests can&apos;t estimate plasma kinetics. Doses add by superposition.
       </p>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">3. Pharmacodynamics (fitted)</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">3. Pharmacodynamics (fitted)</h2>
       <p className="mt-2">
         Levodopa&apos;s motor effect lags plasma levels. This is modelled with an effect compartment that equilibrates with plasma with
         half-time T<sub>eq</sub>, and a sigmoid E<sub>max</sub> link, the structure used for levodopa and tapping rate (Holford &amp; Nutt 2008):
@@ -46,7 +46,7 @@ export default function Method() {
         stable patients hours.
       </p>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">4. What gets reported</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">4. What gets reported</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6">
         <li>
           <strong>ON threshold</strong>: half of the largest drug benefit in the window. <strong>Switches on</strong> is the time from a
@@ -77,7 +77,7 @@ export default function Method() {
         </li>
       </ul>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">5. Validation</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">5. Validation</h2>
       <p className="mt-2">The automated tests check, among other things, that:</p>
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li>the closed-form effect-site solution matches numerical integration of the differential equation;</li>
@@ -87,7 +87,7 @@ export default function Method() {
         <li>tapping unrelated to dose times is not reported as a dose effect, and fewer than 8 tests are refused.</li>
       </ul>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">6. Limits</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">6. Limits</h2>
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li>Population pharmacokinetics; meals, protein and gastric emptying change absorption and are not modelled.</li>
         <li>Tapping reflects bradykinesia in one hand. It doesn&apos;t measure tremor, dyskinesia, gait or non-motor symptoms.</li>
@@ -96,7 +96,7 @@ export default function Method() {
         <li>It is not a medical device and makes no treatment recommendations.</li>
       </ul>
 
-      <h2 className="mt-10 border-t-2 border-ink pt-3 text-2xl font-bold">References</h2>
+      <h2 className="mt-12 border-t-2 border-ink pt-3 text-2xl font-bold">References</h2>
       <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm">
         <li>Noyce AJ, Nagy A, Acharya S, et al. Bradykinesia-Akinesia Incoordination Test: validating an online keyboard test of upper limb function. <i>PLoS One</i> 2014;9(4):e96260. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4004565">PMC4004565</a></li>
         <li>Broeder S, Roussos G, De Vleeschhauwer J, et al. A smartphone-based tapping task as a marker of medication response in Parkinson&apos;s disease: a proof of concept study. <i>J Neural Transm</i> 2023. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10237522">PMC10237522</a></li>
