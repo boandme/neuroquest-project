@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { scoreTaps, type TapEvent, type TapScores, type Target } from "@/lib/tap";
 import { useDiary } from "@/lib/store";
 import type { Hand } from "@/lib/types";
+import { testContext } from "@/lib/context";
+import { MIN_TESTS } from "@/lib/fit";
 
 const DURATION = 30_000;
 type Phase = "idle" | "countdown" | "running" | "done";
@@ -159,7 +161,7 @@ export function TapTest() {
               <dl className="mt-5 grid grid-cols-3 gap-3 text-sm tabular">
                 <div className="border border-line bg-white p-3"><dt className="text-muted">Dwell (akinesia)</dt><dd className="text-lg font-semibold">{scores.at ?? "–"} ms</dd></div>
                 <div className="border border-line bg-white p-3"><dt className="text-muted">Rhythm SD</dt><dd className="text-lg font-semibold">{scores.is !== null ? Math.round(Math.sqrt(scores.is)) : "–"} ms</dd></div>
-                <div className="border border-line bg-white p-3"><dt className="text-muted">Accuracy</dt><dd className="text-lg font-semibold">{scores.ds.toFixed(2)}</dd></div>
+                <div className="border border-line bg-white p-3"><dt className="text-muted">Accuracy (1 = perfect)</dt><dd className="text-lg font-semibold">{scores.ds.toFixed(2)}</dd></div>
               </dl>
             </div>
           )}
@@ -185,8 +187,17 @@ export function TapTest() {
               {saved ? "Saved to diary" : "Save to my diary"}
             </button>
           )}
-          {saved && <Link className="text-sm font-semibold text-brand underline" href="/diary">Log a dose</Link>}
+          {saved && <Link className="font-semibold text-brand underline underline-offset-4 hover:decoration-2" href="/diary">Log a dose</Link>}
         </div>
+        {phase === "done" && scores && (() => {
+          const c = testContext(Date.now(), diary.doses, diary.tests, hand, MIN_TESTS);
+          return (
+            <div className={`mt-4 border-l-4 px-4 py-2 ${c.needsDose ? "border-warn bg-warn-soft" : "border-brand bg-brand-soft"}`} aria-live="polite">
+              <p className="font-semibold">{c.dose}</p>
+              {saved && <p className="mt-1 text-muted">{c.count}</p>}
+            </div>
+          );
+        })()}
       </section>
       <aside className="space-y-5">
         <fieldset className="card p-5">
