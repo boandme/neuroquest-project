@@ -22,15 +22,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-2xl font-bold">The gap between clinic visits</h2>
-          <p className="mt-3 text-muted">
-            Decisions about dose timing usually rest on memory and a short clinic exam, which may not reflect the rest of the day. Tapping speed is a
-            measurable window into how a dose is working, and it can be tested at home.
-          </p>
-        </div>
-        <table className="w-full text-left lg:col-span-8">
+      <section className="mx-auto max-w-4xl px-4 py-12">
+        <h2 className="text-3xl font-bold">The gap between clinic visits</h2>
+        <p className="mt-3 text-lg text-muted">
+          Decisions about dose timing usually rest on memory and a short clinic exam, which may not reflect the rest of the day. Tapping speed is a
+          measurable window into how a dose is working, and it can be tested at home.
+        </p>
+        <table className="mt-6 w-full text-left">
           <caption className="sr-only">Evidence for home tapping tests</caption>
           <thead className="border-b-2 border-ink">
             <tr><th scope="col" className="py-2 pr-4 font-semibold">Finding</th><th scope="col" className="py-2 font-semibold">Source</th></tr>
@@ -44,43 +42,47 @@ export default function Home() {
               <td className="py-3 pr-4">Unsupervised smartphone tapping at home was slower and smaller OFF medication than ON (<span className="tabular">p &lt; 0.0005</span>), with good to excellent test-retest reliability.</td>
               <td className="py-3 text-muted">Broeder et al., J Neural Transm 2023</td>
             </tr>
-            <tr>
+            <tr className="border-b border-line">
               <td className="py-3 pr-4">Tapping rate is the outcome used in pharmacokinetic-pharmacodynamic models of levodopa&apos;s effect over time.</td>
               <td className="py-3 text-muted">Holford &amp; Nutt, Eur J Clin Pharmacol 2008</td>
+            </tr>
+            <tr>
+              <td className="py-3 pr-4">Home diaries in half-hour periods, with OFF time per day as the outcome, are how wearing-off is measured in studies.</td>
+              <td className="py-3 text-muted">Hauser et al., Clin Neuropharmacol 2000</td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section className="border-y border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-12">
-          <h2 className="text-2xl font-bold lg:col-span-4">What you do, and what you get</h2>
-          <dl className="divide-y divide-line border-y-2 border-ink lg:col-span-8">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-3xl font-bold">A few days of tests, one page for the visit</h2>
+          <ol className="mt-6 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4" aria-label="From tests to a visit summary">
             {[
-              ["Tap", "Alternate two big targets with one finger for 30 seconds, on a keyboard or touchscreen. You get BRAIN-style speed, dwell, rhythm and accuracy scores."],
-              ["Log", "Record the time of each levodopa dose. Test before your first dose and at different times between doses for a few days."],
-              ["Read", "A pharmacokinetic-pharmacodynamic model is fitted to your tests, with an 80% range on every number and a check that the dose effect is real."],
-              ["Take it in", "Print a one-page summary: your timings, an ON/OFF diary of your days, and questions for your neurologist."],
-            ].map(([t, d]) => (
-              <div key={t} className="grid gap-1 py-4 sm:grid-cols-4 sm:gap-6">
-                <dt className="text-lg font-bold">{t}</dt>
-                <dd className="text-muted sm:col-span-3">{d}</dd>
-              </div>
+              ["Day 1 to 3", "Tap", "Alternate two big targets with one finger for 30 seconds, 4 to 6 times a day: before your first dose, then at different times between doses."],
+              ["Each dose", "Log", "Record the time of each levodopa dose. After every test TapCurve tells you if the dose before it is missing."],
+              ["After 8 tests", "Read", "A pharmacokinetic-pharmacodynamic model is fitted to your tests, with an 80% range on every number and a check that the dose effect is real."],
+              ["Before the visit", "Print", "One page: your timings, an ON/OFF diary of your days, and questions for your neurologist."],
+            ].map(([when, t, d]) => (
+              <li key={t} className="relative border-t-4 border-ink py-4 pr-6">
+                <span aria-hidden="true" className="absolute -top-[11px] left-0 h-4 w-4 bg-ink" />
+                <p className="clock text-sm text-muted">{when}</p>
+                <h3 className="mt-1 text-xl font-bold">{t}</h3>
+                <p className="mt-1 text-muted">{d}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-12">
-        <h2 className="text-2xl font-bold lg:col-span-4">Honest about uncertainty</h2>
-        <div className="lg:col-span-8">
-          <ul className="list-disc space-y-2 pl-5">
-            <li>It says &quot;no clear dose effect yet&quot; when the tests can&apos;t support a curve.</li>
-            <li>Every summary comes with an 80% range, and the app suggests the most informative time for your next test.</li>
-            <li>It never recommends a dose or a schedule. It gives you questions to take to your neurologist.</li>
-          </ul>
-          <Link href="/method" className="btn btn-ghost mt-5">Read the method</Link>
-        </div>
+      <section className="mx-auto max-w-4xl px-4 py-12">
+        <h2 className="text-3xl font-bold">Honest about uncertainty</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-lg">
+          <li>It says &quot;no clear dose effect yet&quot; when the tests can&apos;t support a curve.</li>
+          <li>Every summary comes with an 80% range, and the app suggests the most informative time for your next test.</li>
+          <li>It never recommends a dose or a schedule. It gives you questions to take to your neurologist.</li>
+        </ul>
+        <Link href="/method" className="btn btn-ghost mt-6">Read the method</Link>
       </section>
     </>
   );
