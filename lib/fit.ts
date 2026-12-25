@@ -146,6 +146,10 @@ export function summariseDoses(p: PDParams, prep: Prepared, from: number, to: nu
   return { doses: out, threshold: thr };
 }
 
+/** A fit needs this many tests within AFTER_DOSE_H hours after some logged dose. */
+export const MIN_AFTER_DOSE = 4;
+export const AFTER_DOSE_H = 8;
+
 export function fitResponse(
   testsIn: TapTest[],
   dosesIn: Dose[],
@@ -158,6 +162,10 @@ export function fitResponse(
   if (tests.length < MIN_TESTS)
     return { ok: false, error: `Need at least ${MIN_TESTS} tap tests with this hand to fit a curve (you have ${tests.length}).` };
   if (!doses.length) return { ok: false, error: "Log at least one dose so the tests can be lined up with it." };
+  // tests that all come before the logged doses (or long after them) say nothing about the response to a dose
+  const afterDose = tests.filter((x) => doses.some((d) => x.t >= d.t && x.t - d.t <= AFTER_DOSE_H * 3600e3)).length;
+  if (afterDose < MIN_AFTER_DOSE)
+    return { ok: false, error: `Need at least ${MIN_AFTER_DOSE} tap tests within ${AFTER_DOSE_H} hours after a logged dose (you have ${afterDose}). Check the dose times, then test after the next doses.` };
   const obs = tests.map((x) => x.ks);
   const times = tests.map((x) => x.t);
   const minObs = Math.min(...obs);
