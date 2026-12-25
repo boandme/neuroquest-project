@@ -65,6 +65,12 @@ export default function Method() {
           <strong>Most useful next test</strong>: the time of day, near a dose, where the bootstrap band is widest.
         </li>
         <li>
+          <strong>ON/OFF diary</strong>: the fitted curve read in the half-hour periods of the Parkinson&apos;s home diary (Hauser et al., 2000). A
+          period is ON when the curve at its midpoint is at or above the ON threshold. Waking hours are not logged, so each day runs from one hour
+          before its first dose to four hours after its last; hours OFF per day are averaged over complete days. Unlike the paper diary it says
+          nothing about dyskinesia, and it is modelled from tapping, not reported by the person.
+        </li>
+        <li>
           <strong>What the curve says about the brain</strong>: the fitted effect-site half-time placed next to the two groups in Holford
           &amp; Nutt&apos;s Table 1 (row [24]): patients with motor fluctuations 0.48 ± 0.35 h, stable responders 2.72 ± 1.17 h. The label
           says which group mean it is closer to on a log scale, or &ldquo;between&rdquo; near the midpoint.
@@ -96,6 +102,7 @@ export default function Method() {
         <li>Broeder S, Roussos G, De Vleeschhauwer J, et al. A smartphone-based tapping task as a marker of medication response in Parkinson&apos;s disease: a proof of concept study. <i>J Neural Transm</i> 2023. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10237522">PMC10237522</a></li>
         <li>Holford N, Nutt JG. Disease progression, drug action and Parkinson&apos;s disease: why time cannot be ignored. <i>Eur J Clin Pharmacol</i> 2008;64(2):207–216. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390311">PMC3390311</a></li>
         <li>Mittur A, Gupta S, Modi NB. Pharmacokinetics of Rytary, an extended-release capsule formulation of carbidopa–levodopa. <i>Clin Pharmacokinet</i> 2017;56(9):999–1014. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5563351">PMC5563351</a></li>
+              <li>Hauser RA, Friedlander J, Zesiewicz TA, et al. A home diary to assess functional status in patients with Parkinson&apos;s disease with motor fluctuations and dyskinesia. <i>Clin Neuropharmacol</i> 2000;23(2):75-81. <a className="text-brand underline" href="https://pubmed.ncbi.nlm.nih.gov/10803796/">PubMed 10803796</a></li>
       </ol>
     </article>
   );

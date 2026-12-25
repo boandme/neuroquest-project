@@ -31,7 +31,7 @@ export function DiaryStrip({ result, doses, tz, days = 3, title = true }: { resu
         <>
           <h2 id="diary-h" className="text-xl font-semibold">Your days as an ON/OFF diary</h2>
           <p className="mt-1 max-w-3xl text-muted">
-            The same layout as the paper diary many clinics use: half-hour boxes across the waking day, ON when the fitted tapping is above
+            The layout of the Parkinson&apos;s home diary (Hauser et al., 2000): half-hour boxes across the waking day, ON when the fitted tapping is above
             the ON threshold. About <strong className="text-coral">{fmtMin(typ.offMin)} OFF</strong> and <strong className="text-brand">{fmtMin(typ.onMin)} ON</strong>{" "}
             on a typical day{typ.complete ? "" : " (no complete day yet)"}.
           </p>
