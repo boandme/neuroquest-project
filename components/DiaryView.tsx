@@ -156,10 +156,15 @@ export function DiaryView() {
                   try {
                     const d = JSON.parse(await f.text());
                     if (!Array.isArray(d.doses) || !Array.isArray(d.tests)) throw new Error();
-                    const doses = d.doses.filter((x: { t: unknown; amount: unknown }) => typeof x.t === "number" && typeof x.amount === "number");
-                    const tests = d.tests.filter((x: { t: unknown; ks: unknown }) => typeof x.t === "number" && typeof x.ks === "number");
+                    // the same ranges the curve fit accepts, so an imported diary can always be fitted
+                    const ok = (v: unknown, lo: number, hi: number) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+                    const doses = d.doses.filter((x: { t: unknown; amount: unknown }) => x && ok(x.t, 0, 1e14) && ok(x.amount, 0.1, 5));
+                    const tests = d.tests.filter((x: { t: unknown; ks: unknown }) => x && ok(x.t, 0, 1e14) && ok(x.ks, 0, 400));
+                    const skipped = d.doses.length + d.tests.length - doses.length - tests.length;
+                    const has = diary.doses.length + diary.tests.length;
+                    if (has && !window.confirm(`Replace the ${has} entries in this browser with the ${doses.length + tests.length} in the file?`)) { setMsg("Import cancelled. Your diary is unchanged."); return; }
                     replace({ doses, tests });
-                    setMsg(`Imported ${doses.length} doses and ${tests.length} tests.`);
+                    setMsg(`Imported ${doses.length} ${doses.length === 1 ? "dose" : "doses"} and ${tests.length} ${tests.length === 1 ? "test" : "tests"}.${skipped ? ` ${skipped} entries with missing or out-of-range values were left out.` : ""}`);
                   } catch {
                     setMsg("That file isn't a TapCurve diary.");
                   }
