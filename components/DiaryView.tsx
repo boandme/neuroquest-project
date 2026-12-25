@@ -1,4 +1,5 @@
 "use client";
+import { diaryCsv } from "@/lib/csv";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useDiary } from "@/lib/store";
@@ -129,7 +130,18 @@ export function DiaryView() {
                 a.click();
               }}
             >
-              Export
+              Export (backup)
+            </button>
+            <button
+              className="btn btn-ghost text-sm"
+              onClick={() => {
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(new Blob([diaryCsv(diary)], { type: "text/csv" }));
+                a.download = "tapcurve-diary.csv";
+                a.click();
+              }}
+            >
+              Spreadsheet (CSV)
             </button>
             <label className="btn btn-ghost text-sm cursor-pointer focus-within:outline focus-within:outline-[3px] focus-within:outline-[#c77700]">
               Import
