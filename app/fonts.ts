@@ -1,5 +1,14 @@
-import { Public_Sans, Red_Hat_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-// Clinic-form type: Public Sans for everything, Red Hat Mono for clock times and counts. Bundled at build time.
-export const sans = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--ff-sans", display: "swap" });
-export const mono = Red_Hat_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--ff-mono", display: "swap" });
+// Clinic-form type: Public Sans for everything, Red Hat Mono for clock times. Self-hosted (SIL OFL, see fonts/).
+export const sans = localFont({ variable: "--ff-sans", display: "swap", src: [
+  { path: "./fonts/public-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+  { path: "./fonts/public-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+  { path: "./fonts/public-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  { path: "./fonts/public-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
+] });
+export const mono = localFont({ variable: "--ff-mono", display: "swap", src: [
+  { path: "./fonts/red-hat-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+  { path: "./fonts/red-hat-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  { path: "./fonts/red-hat-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
+] });
