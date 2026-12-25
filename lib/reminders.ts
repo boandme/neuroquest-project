@@ -13,9 +13,10 @@ export function reminderTimes(firstDose: string, days: number, start: Date): Dat
   if (!m) return [];
   const first = Number(m[1]) * 60 + Number(m[2]);
   const at = (day: number, min: number) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + day, 0, min);
+  // a late first dose would push the last tests to 11 PM or later: those are left out rather than waking someone up
   return Array.from({ length: days }, (_, d) => [
     at(d, first - BEFORE_FIRST_DOSE_MIN),
-    ...BASE_MIN.map((b) => at(d, first + b + (d % 3) * DAY_SHIFT_MIN)),
+    ...BASE_MIN.map((b) => at(d, first + b + (d % 3) * DAY_SHIFT_MIN)).filter((t) => t.getTime() < at(d, 23 * 60).getTime()),
   ]).flat();
 }
 

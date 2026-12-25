@@ -32,3 +32,12 @@ describe("tap test reminders", () => {
     expect(ics).toContain("DTSTART:20261230T075000");
   });
 });
+
+describe("late first dose", () => {
+  it("drops tests that would fall at 11 PM or later instead of waking someone up", () => {
+    const t = reminderTimes("13:00", 3, new Date(2026, 0, 1));
+    for (const d of t) expect(d.getHours() < 23 && d.getHours() >= 5).toBe(true);
+    expect(t.length).toBeLessThan(15);
+    expect(reminderTimes("08:00", 3, new Date(2026, 0, 1))).toHaveLength(15);
+  });
+});

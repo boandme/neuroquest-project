@@ -25,7 +25,7 @@ export function Reminders() {
     <section className="card mt-8 p-5 sm:p-6" aria-labelledby="remind-h">
       <h2 id="remind-h" className="text-2xl font-bold">Get reminded to test</h2>
       <p className="mt-2 max-w-2xl text-muted">
-        Puts five short alerts a day in your calendar for {DAYS} days, starting tomorrow. The times shift a little each day so your tests catch every part of
+        Puts up to five short alerts a day in your calendar for {DAYS} days, starting tomorrow. The times shift a little each day so your tests catch every part of
         a dose.
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-4">
