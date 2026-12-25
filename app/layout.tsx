@@ -33,10 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Logo />
               <span>TapCurve</span>
             </Link>
-            <ul className="-mx-2 flex flex-wrap items-center text-[0.95rem]">
+            <ul className="-mx-1.5 flex flex-wrap items-center text-[0.9rem] sm:-mx-2 sm:text-[0.95rem]">
               {NAV.map(([href, label]) => (
                 <li key={href} className="shrink-0">
-                  <Link className="block px-2 py-2 font-medium underline-offset-4 hover:underline hover:decoration-2 sm:px-3" href={href}>{label}</Link>
+                  <Link className="block px-1.5 py-2 font-medium underline-offset-4 hover:underline hover:decoration-2 sm:px-3" href={href}>{label}</Link>
                 </li>
               ))}
             </ul>
