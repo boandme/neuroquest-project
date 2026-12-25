@@ -103,7 +103,7 @@ export function TapTest() {
         down(`p${e.pointerId}`, t);
       }}
       onPointerUp={(e) => up(`p${e.pointerId}`)}
-      className={`flex h-32 w-32 select-none items-center justify-center rounded-full text-3xl font-bold shadow-inner transition sm:h-40 sm:w-40 ${
+      className={`flex h-28 w-28 select-none items-center justify-center rounded-full text-3xl font-bold shadow-inner transition sm:h-36 sm:w-36 ${
         phase === "running" ? "bg-brand text-white active:scale-95" : "bg-brand-soft text-brand"
       }`}
     >
@@ -115,7 +115,7 @@ export function TapTest() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <section className="card p-5 lg:col-span-2" aria-labelledby="tt-h">
+      <section className="card p-3 sm:p-5 lg:col-span-2" aria-labelledby="tt-h">
         <h2 id="tt-h" className="sr-only">Tapping area</h2>
         <div
           ref={areaRef}
@@ -125,7 +125,7 @@ export function TapTest() {
             if (phase === "running") down(`p${e.pointerId}`, null);
           }}
           onPointerUp={(e) => up(`p${e.pointerId}`)}
-          className="relative flex min-h-[340px] touch-none flex-col items-center justify-center gap-6 border-2 border-line bg-paper p-6 outline-none"
+          className="relative flex min-h-[340px] touch-none flex-col items-center justify-center gap-6 border-2 border-line bg-paper p-3 outline-none sm:p-6"
         >
           {phase === "idle" && (
             <div className="text-center">
@@ -138,7 +138,7 @@ export function TapTest() {
           )}
           {phase === "countdown" && <p className="text-6xl font-semibold tabular text-brand" aria-live="assertive">{count || "Go"}</p>}
           {(phase === "running" || phase === "idle") && (
-            <div className="flex items-center gap-10 sm:gap-24">
+            <div className="flex items-center gap-6 sm:gap-24">
               {targetBtn("L", "S")}
               {targetBtn("R", ";")}
             </div>

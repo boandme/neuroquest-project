@@ -46,7 +46,10 @@ export function DiaryStrip({ result, doses, tz, days = 3, title = true }: { resu
           </defs>
           {ticks.map((h) => (
             <g key={h}>
-              <line x1={sx(h)} x2={sx(h)} y1={top - 4} y2={H - 22} stroke="#c5ccd6" />
+              {strips.map((_, r) => {
+                const y = top + r * rowH + (narrow ? 32 : 0);
+                return <line key={r} x1={sx(h)} x2={sx(h)} y1={y - 3} y2={y + (narrow ? 30 : 28) + 3} stroke="#c5ccd6" />;
+              })}
               <text x={sx(h)} y={H - 6} textAnchor="middle" fontSize="13" fill="#3f4a5c" fontFamily="var(--font-mono)">{hl(h)}</text>
             </g>
           ))}
