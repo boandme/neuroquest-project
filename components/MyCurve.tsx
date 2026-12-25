@@ -62,7 +62,7 @@ export function MyCurve() {
       ) : res && !res.ok ? (
         <div role="alert" className="card p-6 text-coral">{res.error}</div>
       ) : res && res.ok ? (
-        <CurveReport result={res} doses={diary.doses} />
+        <CurveReport result={res} doses={diary.doses} simulated={diary.tests.some((t) => t.simulated)} />
       ) : null}
     </div>
   );
