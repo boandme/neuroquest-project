@@ -192,7 +192,7 @@ export function TapTest() {
         {phase === "done" && scores && (() => {
           const c = testContext(Date.now(), diary.doses, diary.tests, hand, MIN_TESTS);
           return (
-            <div className={`mt-4 border-l-4 px-4 py-2 ${c.needsDose ? "border-warn bg-warn-soft" : "border-brand bg-brand-soft"}`} aria-live="polite">
+            <div className={`mt-4 border-2 px-4 py-2 ${c.needsDose ? "border-warn bg-warn-soft" : "border-brand bg-brand-soft"}`} aria-live="polite">
               <p className="font-semibold">{c.dose}</p>
               {saved && <p className="mt-1 text-muted">{c.count}</p>}
             </div>

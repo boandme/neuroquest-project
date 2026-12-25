@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Method · TapCurve" };
 
 function Eq({ children }: { children: React.ReactNode }) {
-  return <p className="my-3 overflow-x-auto bg-paper border-l-4 border-ink px-4 py-3 font-mono text-sm">{children}</p>;
+  return <p className="my-3 overflow-x-auto bg-paper border-2 border-line px-4 py-3 font-mono text-sm">{children}</p>;
 }
 
 export default function Method() {
