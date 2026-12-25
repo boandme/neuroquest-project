@@ -53,6 +53,7 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
           <p className="mt-2 text-lg">
             That adds up to about <strong className="text-coral">{fmtMin(typ.offMin)} OFF</strong> on a typical waking day. OFF time per day is the main
             measure in studies of wearing-off (Hauser et al., 2000), so it is worth bringing to your next visit.
+            {!wearing && " In this curve most of it falls before the first dose of the morning and after the last one at night."}
           </p>
         )}
         <dl className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
