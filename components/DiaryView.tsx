@@ -83,7 +83,8 @@ export function DiaryView() {
             e.preventDefault();
             const t = new Date(testAt).getTime();
             const v = Number(ks);
-            if (!Number.isFinite(t) || !Number.isFinite(v) || v <= 0 || v > 400) return setMsg("Enter a time and a tap count between 1 and 400.");
+            if (!Number.isFinite(t) || !Number.isInteger(v) || v <= 0 || v > 400) return setMsg("Enter a time and a whole tap count between 1 and 400.");
+            if (t > Date.now() + 5 * 60_000) return setMsg("Add tests you have done, not future ones.");
             addTest({ t, ks: v, hand });
             setKs("");
             setMsg("Test result added.");
