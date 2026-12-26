@@ -19,6 +19,7 @@ export function TapTest() {
   const [taps, setTaps] = useState(0);
   const [scores, setScores] = useState<TapScores | null>(null);
   const [saved, setSaved] = useState(false);
+  const [interrupted, setInterrupted] = useState(false);
   const events = useRef<TapEvent[]>([]);
   const start = useRef(0);
   const open = useRef(new Map<string, TapEvent>());
@@ -56,6 +57,20 @@ export function TapTest() {
     return () => clearInterval(id);
   }, [phase, finish]);
 
+  // Leaving the page mid-test (a call, another app, the screen locking) would save a run with a gap in it as a slow test.
+  useEffect(() => {
+    if (phase !== "running" && phase !== "countdown") return;
+    const vis = () => {
+      if (document.visibilityState === "hidden") {
+        events.current = [];
+        setInterrupted(true);
+        setPhase("idle");
+      }
+    };
+    document.addEventListener("visibilitychange", vis);
+    return () => document.removeEventListener("visibilitychange", vis);
+  }, [phase]);
+
   const down = (key: string, target: Target | null) => {
     if (phase !== "running") return;
     const e: TapEvent = { down: performance.now() - start.current, target };
@@ -89,6 +104,7 @@ export function TapTest() {
   });
 
   const begin = () => {
+    setInterrupted(false);
     setScores(null);
     setSaved(false);
     setLeft(DURATION);
@@ -131,6 +147,11 @@ export function TapTest() {
         >
           {phase === "idle" && (
             <div className="text-center">
+              {interrupted && (
+                <p className="mx-auto mb-3 max-w-md font-semibold" role="status">
+                  The last test stopped because you left the page, so it was not saved. Start again when you are ready.
+                </p>
+              )}
               <p className="text-lg font-semibold">Ready when you are</p>
               <p className="mx-auto mt-1 max-w-md text-sm text-muted">
                 Using one index finger, alternate between the two targets as fast and accurately as you can for 30 seconds. On a
