@@ -88,7 +88,24 @@ export function CurveReport({ result, doses, tz, simulated }: { result: FitResul
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 print:grid-cols-1">
         <section className="card overflow-hidden lg:col-span-3 print:hidden" aria-labelledby="dose-h">
           <h2 id="dose-h" className="px-5 py-3 text-xl font-semibold">Dose by dose</h2>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Dose by dose table">
+          {/* on a phone each dose is one block, so the OFF time before the next dose is never off-screen */}
+          <ul className="tabular border-t-2 border-ink sm:hidden">
+            {result.doses.slice(-8).map((d) => (
+              <li key={d.doseT} className="border-t border-line px-5 py-2">
+                <p className="font-medium"><span className="text-sm font-normal text-muted">{fmtDay(d.doseT, tz)}, </span>{fmtTime(d.doseT, tz)}</p>
+                <p className="text-sm">
+                  {d.durationMin === null || d.durationMin < 20
+                    ? <span className="text-warn">Weak or no ON</span>
+                    : <>On after {fmtMin(d.onsetMin)}, lasts {fmtMin(d.durationMin)}</>}
+                  {", "}peak {fmtMin(d.peakMin)}
+                </p>
+                <p className={`text-sm ${d.gapBeforeNextMin && d.gapBeforeNextMin >= 20 ? "font-semibold text-coral" : "text-muted"}`}>
+                  {d.nextDoseT === null ? "Last dose of the day" : d.gapBeforeNextMin === null ? "" : <>Off before next: {fmtMin(d.gapBeforeNextMin)}</>}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto sm:block" tabIndex={0} role="region" aria-label="Dose by dose table">
             <table className="tabular w-full sm:[&_td]:whitespace-nowrap">
               <caption className="sr-only">Modelled onset, peak, duration and time below threshold for each dose</caption>
               <thead className="border-b-2 border-ink text-left text-sm">
