@@ -28,7 +28,7 @@ export default function Home() {
           Decisions about dose timing usually rest on memory and a short clinic exam, which may not reflect the rest of the day. Tapping speed is a
           measurable window into how a dose is working, and it can be tested at home.
         </p>
-        <table className="mt-6 w-full text-left">
+        <table className="mt-6 w-full text-left [&_td]:[overflow-wrap:anywhere]">
           <caption className="sr-only">Evidence for home tapping tests</caption>
           <thead className="border-b-2 border-ink">
             <tr><th scope="col" className="py-2 pr-4 font-semibold">Finding</th><th scope="col" className="py-2 font-semibold">Source</th></tr>
